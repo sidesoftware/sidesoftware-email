@@ -1,0 +1,25 @@
+## .NET
+bin/
+obj/
+publish/
+*.nupkg
+nupkg/
+docs/
+
+## IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+launchSettings.json
+CLAUDE.md
+
+## OS
+Thumbs.db
+.DS_Store
+
+## Secrets
+appsettings.*.json
+!appsettings.json
