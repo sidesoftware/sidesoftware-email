@@ -3,15 +3,8 @@ using SideSoftware.Email.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Load configuration from appsettings.json
-var configuration = new ConfigurationBuilder()
-    .SetBasePath(AppContext.BaseDirectory)
-    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-    .Build();
+builder.Services.AddGraphEmail(builder.Configuration);
 
-builder.Services.AddGraphEmail(configuration);
-
-// Option B: Manual configuration (useful for testing or key vault)
 builder.Services.AddGraphEmail(options =>
 {
     options.TenantId = "your-tenant-id";
@@ -34,3 +27,5 @@ app.MapPost("/api/test-email", async (IEmailService emailService) =>
         ? Results.Ok("Email sent successfully")
         : Results.Problem(result.ErrorMessage);
 });
+
+await app.RunAsync();
